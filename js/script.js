@@ -11,7 +11,38 @@ async function getEnquiries() {
 
     const data = await response.json();
 
-    console.log(data);
+    const tableBody = document.getElementById("enquiriesTable");
+
+    // Clear existing rows before adding new ones
+    tableBody.innerHTML = "";
+
+    data.forEach(function (person) {
+      const row = document.createElement("tr");
+
+      const nameCell = document.createElement("td");
+      nameCell.textContent = person["Full Name"];
+
+      const contactCell = document.createElement("td");
+      contactCell.textContent = person["Contact Number"];
+
+      const qualificationCell = document.createElement("td");
+      qualificationCell.textContent =
+        person["Latest Educational Qualification"];
+
+      const courseCell = document.createElement("td");
+      courseCell.textContent = person["Course of Interest"];
+
+      const enquiryCell = document.createElement("td");
+      enquiryCell.textContent = person["Any questions or enquiries?"];
+
+      row.appendChild(nameCell);
+      row.appendChild(contactCell);
+      row.appendChild(qualificationCell);
+      row.appendChild(courseCell);
+      row.appendChild(enquiryCell);
+
+      tableBody.appendChild(row);
+    });
   } catch (error) {
     console.error("Error:", error.message);
   }
